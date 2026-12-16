@@ -25,5 +25,6 @@ $('repair').onclick=repair;
 document.querySelectorAll('[data-buy]').forEach(x=>x.onclick=()=>{const d={nova:['Nova A52','NOVA',900],pixel:['PixelForge 7','PIXEL',1450],brick:['BrickPhone Pro','BRICK',700]}[x.dataset.buy];if(owned.includes(d[0]))return toast('Уже есть в коллекции');if(money<d[2])return toast('Не хватает денег');money-=d[2];name=d[0];brand=d[1];os='StockOS 1.0';condition=100;bug=0;scratched=false;owned.push(name);render();toast(name+' куплен')});
 $('phone').addEventListener('pointermove',e=>{if(e.buttons){const r=$('phone').getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('phone').style.transform='rotateX('+(-y*45)+'deg) rotateY('+(x*50)+'deg)'}});
 render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 })();
 </script></body></html>
